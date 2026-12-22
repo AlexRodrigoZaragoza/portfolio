@@ -487,14 +487,6 @@ function openGame(card, button, game){
 
     card.after(gameDetails);
 
-    gameButtons.forEach(btn => {
-
-        btn.textContent = "VIEW GAME";
-
-    });
-
-    button.textContent = "CLOSE";
-
     // Primero mostramos el desplegable
     gameDetails.classList.add("open");
 
@@ -519,6 +511,12 @@ function openGame(card, button, game){
 
     currentCard = card;
 
+    gameCards.forEach(item => {
+    const isOpen = item === card;
+    item.classList.toggle("is-open", isOpen);
+    item.setAttribute("aria-expanded", String(isOpen));
+});
+
 }
 
 function closeGame() {
@@ -528,13 +526,16 @@ function closeGame() {
 
     // Cerrar el panel
     gameDetails.classList.remove("open");
-
-    // Restaurar los botones
-    gameButtons.forEach(btn => {
-        btn.textContent = "VIEW GAME";
+    
     });
 
     currentCard = null;
+
+    gameCards.forEach(item => {
+    item.classList.remove("is-open");
+    item.setAttribute("aria-expanded", "false");
+});
+
 }
 
 function switchGame(card, button, game){
@@ -544,14 +545,6 @@ function switchGame(card, button, game){
     loadGame(game);
 
     trackGameView(game);
-
-    gameButtons.forEach(btn=>{
-
-        btn.textContent="VIEW GAME";
-
-    });
-
-    button.textContent="CLOSE";
 
     gameDetails.scrollIntoView({
 
@@ -563,53 +556,75 @@ function switchGame(card, button, game){
 
     currentCard=card;
 
+    gameCards.forEach(item => {
+    const isOpen = item === card;
+    item.classList.toggle("is-open", isOpen);
+    item.setAttribute("aria-expanded", String(isOpen));
+});
+
 }
 
-
-
 /*======================================================
-                VIEW GAME BUTTONS
+              GAME CARD INTERACTION
 ======================================================*/
 
-const gameButtons =
-document.querySelectorAll(".view-game");
-
-const gameDetails =
-document.getElementById("gameDetails");
+const gameDetails = document.getElementById("gameDetails");
 
 let currentCard = null;
 
-gameButtons.forEach(button => {
+const gameCards = document.querySelectorAll(".game-card");
 
-    button.addEventListener("click", () => {
+function toggleGameCard(card) {
 
-        const card = button.closest(".game-card");
+    const gameName = card.dataset.game;
+    const game = games[gameName];
 
-        const gameName = card.dataset.game;
+    if (!game) return;
 
-        const game = games[gameName];
+    if (currentCard === card) {
+        closeGame();
+        return;
+    }
 
-        if(currentCard === null){
+    if (currentCard === null) {
+        openGame(card, null, game);
+    } else {
+        switchGame(card, null, game);
+    }
+}
 
-            openGame(card, button, game);
+gameCards.forEach(card => {
 
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-expanded", "false");
+    card.setAttribute(
+        "aria-label",
+        `View details for ${card.dataset.game}`
+    );
+
+    card.addEventListener("click", event => {
+
+        if (event.target.closest(
+            "button, a, input, select, textarea, video, [role='button']"
+        )) {
+            return;
         }
 
-        else if(currentCard === card){
-
-            closeGame();
-
-        }
-
-        else{
-
-            switchGame(card, button, game);
-
-        }
-
+        toggleGameCard(card);
     });
 
+    card.addEventListener("keydown", event => {
+
+        if (event.target !== card) return;
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            toggleGameCard(card);
+        }
+    });
 });
+
 
 /*======================================================
                     GAMES DATABASE
@@ -1039,17 +1054,13 @@ featuredGameCards.forEach(card => {
 
         if (!gamesMenuButton || !gameCard) return;
 
-        const viewButton =
-            gameCard.querySelector(".view-game");
-
-        if (!viewButton) return;
+        
 
         // Cambiar a la página GAMES
         gamesMenuButton.click();
 
         // Abrir el juego seleccionado
-        openGame(gameCard, viewButton, game);
-
+        toggleGameCard(gameCard);
     }
 
     card.addEventListener("click", openFeaturedGame);
