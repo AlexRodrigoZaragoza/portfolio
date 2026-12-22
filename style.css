@@ -4048,55 +4048,55 @@ body{
         letter-spacing: 1px;
     }
 
-
-    /* Privacy Settings - posición móvil */
+    /* Privacy Settings */
 
     .privacy-settings {
+        position: fixed;
         top: auto;
         right: 12px;
         bottom: 92px;
+        left: auto;
         font-size: 9px;
         letter-spacing: 1px;
         padding: 8px 10px;
+        z-index: 99998;
     }
-  
-    /* Navegación horizontal */
+
+    /* Navegación horizontal: 2 filas de 3 */
 
     .portfolio-sidebar {
         min-width: 0;
-        padding: 8px 0;
+        padding: 8px 0 12px;
         border-right: 0;
         border-bottom: 1px solid var(--border);
     }
 
     .sidebar-navigation {
-        flex-direction: row;
-        gap: 18px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scrollbar-width: none;
-        -webkit-overflow-scrolling: touch;
-    }
-
-    .sidebar-navigation::-webkit-scrollbar {
-        display: none;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px 8px;
+        overflow: visible;
     }
 
     .menu-button {
-        flex: 0 0 auto;
+        width: 100%;
+        min-width: 0;
         height: 36px;
-        gap: 6px;
+        justify-content: center;
+        gap: 5px;
+        padding: 0 2px;
         white-space: nowrap;
     }
 
     .menu-text {
-        font-size: 13px;
-        letter-spacing: 1px;
+        font-size: 11px;
+        letter-spacing: 0.5px;
     }
 
     .menu-indicator {
-        width: 3px;
-        height: 16px;
+        width: 2px;
+        height: 14px;
+        flex-shrink: 0;
     }
 
     .sidebar-footer {
@@ -4138,7 +4138,6 @@ body{
 
 }
 
-
 /*======================================================
                 GAMES - MOBILE RESPONSIVE
 ======================================================*/
@@ -4147,6 +4146,7 @@ body{
 
     #gamesPage {
         overflow-x: hidden;
+        overflow-y: auto;
         padding-right: 4px;
     }
 
