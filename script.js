@@ -448,10 +448,27 @@ function loadGame(game){
 
 }
 
+/* ==========================
+   GAME ANALYTICS
+========================== */
+
+function trackGameView(game) {
+
+    if (typeof window.gtag !== "function") return;
+
+    if (localStorage.getItem("arz_analytics_consent") !== "accepted") return;
+
+    gtag("event", "view_game", {
+        game_name: game.title
+    });
+
+}
 
 function openGame(card, button, game){
 
     loadGame(game);
+
+    trackGameView(game);
 
     card.after(gameDetails);
 
@@ -500,6 +517,8 @@ function switchGame(card, button, game){
     card.after(gameDetails);
 
     loadGame(game);
+
+    trackGameView(game);
 
     gameButtons.forEach(btn=>{
 
