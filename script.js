@@ -1023,6 +1023,58 @@ featuredGameCards.forEach(card => {
 
     });
 
+    /* ==========================
+   ANALYTICS CONSENT
+========================== */
+
+(function () {
+    const STORAGE_KEY = "arz_analytics_consent";
+
+    const banner = document.getElementById("cookieBanner");
+    const accept = document.getElementById("acceptAnalytics");
+    const reject = document.getElementById("rejectAnalytics");
+    const settings = document.getElementById("privacySettings");
+
+    if (!banner || !accept || !reject || !settings) return;
+
+    function saveConsent(value) {
+        localStorage.setItem(STORAGE_KEY, value);
+        banner.hidden = true;
+        settings.hidden = false;
+
+        if (value === "accepted") {
+            window.arzLoadAnalytics();
+        } else if (window.arzAnalyticsLoaded) {
+            // Evita nuevas mediciones; para retirar consentimiento
+            // de forma completa, recargamos sin cargar Analytics.
+            window.location.reload();
+        }
+    }
+
+    accept.addEventListener("click", () => {
+        saveConsent("accepted");
+    });
+
+    reject.addEventListener("click", () => {
+        saveConsent("rejected");
+    });
+
+    settings.addEventListener("click", () => {
+        banner.hidden = false;
+    });
+
+    const consent = localStorage.getItem(STORAGE_KEY);
+
+    if (consent === "accepted") {
+        window.arzLoadAnalytics();
+        settings.hidden = false;
+    } else if (consent === "rejected") {
+        settings.hidden = false;
+    } else {
+        banner.hidden = false;
+    }
+})();
+
     
 
 });
