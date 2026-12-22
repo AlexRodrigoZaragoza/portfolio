@@ -4409,3 +4409,138 @@ body{
     }
 
 }
+
+
+/*======================================================
+              CONTACT - MOBILE RESPONSIVE
+======================================================*/
+
+@media (max-width: 650px) {
+
+    /* Página de contacto */
+
+    #contactPage {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding-right: 4px;
+        padding-bottom: 30px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .contact-container {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        gap: 30px;
+    }
+
+    /* Encabezado */
+
+    .contact-header {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #contactPage .contact-header h1 {
+        font-size: clamp(30px, 8vw, 38px);
+        line-height: 1.2;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+    }
+
+    .contact-header p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* Una sola columna */
+
+    .contact-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 30px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-column {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .contact-column:first-child {
+        height: auto;
+        padding-right: 0;
+        padding-bottom: 28px;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Títulos de sección */
+
+    .contact-section-title {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-bottom: 18px;
+    }
+
+    /* Tarjetas */
+
+    .contact-links {
+        width: 100%;
+        min-width: 0;
+        gap: 12px;
+    }
+
+    .contact-card {
+        width: 100%;
+        min-width: 0;
+        min-height: 82px;
+        padding: 14px;
+        gap: 12px;
+    }
+
+    /* Iconos */
+
+    .contact-card-icon {
+        width: 42px;
+        min-width: 42px;
+        font-size: 20px;
+        padding-right: 12px;
+    }
+
+    /* Texto */
+
+    .contact-card-info {
+        min-width: 0;
+        flex: 1;
+        gap: 6px;
+    }
+
+    .contact-card-label {
+        font-size: 14px;
+        letter-spacing: 1px;
+    }
+
+    .contact-card-value {
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-card-description {
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* Flecha */
+
+    .contact-card-arrow {
+        flex-shrink: 0;
+        font-size: 18px;
+    }
+
+}
