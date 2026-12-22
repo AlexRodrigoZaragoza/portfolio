@@ -3902,6 +3902,91 @@ body{
     padding-top: 28px;
 }
 
+
+/*======================================================
+                GAMES - MOBILE RESPONSIVE
+======================================================*/
+
+@media (max-width: 650px) {
+
+    #gamesPage {
+        overflow-x: hidden;
+        padding-right: 4px;
+    }
+
+    .games-header {
+        gap: 12px;
+        margin-bottom: 24px;
+    }
+
+    .games-header h1 {
+        font-size: 32px;
+        letter-spacing: 3px;
+    }
+
+    .games-header span {
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .game-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 16px;
+        min-width: 0;
+    }
+
+    .game-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .game-info {
+        min-width: 0;
+        gap: 14px;
+    }
+
+    .game-info h2 {
+        font-size: clamp(22px, 6vw, 30px);
+        letter-spacing: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .game-info p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .game-tags {
+        gap: 7px;
+    }
+
+    .game-tags span {
+        font-size: 10px;
+        padding: 7px 10px;
+        letter-spacing: 1px;
+    }
+
+    .game-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .game-links {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .game-links button {
+        font-size: 11px;
+        padding: 10px 12px;
+        letter-spacing: 1px;
+    }
+
+}
+
 /* ==========================
    ANALYTICS CONSENT
 ========================== */
