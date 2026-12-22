@@ -4230,68 +4230,98 @@ body{
         line-height: 1.5;
     }
 
+
     /* Featured Games */
 
-    .featured-games {
-        width: 100%;
-        min-width: 0;
-        gap: 16px;
-    }
-
-    .featured-games-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 16px;
-        width: 100%;
-        min-width: 0;
-    }
-
-    .featured-game-card {
-        width: 100%;
-        min-width: 0;
-        max-width: 100%;
-    }
-
-    .featured-game-media {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-    }
-
-    .featured-game-info {
-        min-width: 0;
-        padding: 16px;
-        gap: 10px;
-    }
-
-    .featured-game-info h2 {
-        font-size: clamp(20px, 6vw, 25px);
-        line-height: 1.25;
-        letter-spacing: 1px;
-        overflow-wrap: anywhere;
-    }
-
-    .featured-game-info p {
-        font-size: 14px;
-        line-height: 1.6;
-        overflow-wrap: break-word;
-    }
-
-    .featured-game-tags {
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .featured-game-tags span {
-        font-size: 10px;
-        letter-spacing: 0.5px;
-        padding: 7px 9px;
-    }
-
-    .featured-game-play {
-        width: 48px;
-        height: 48px;
-        font-size: 19px;
-    }
+      .featured-games {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          gap: 16px;
+      }
+  
+      .featured-games-grid {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          width: 100%;
+          min-width: 0;
+          gap: 20px;
+      }
+  
+      .featured-game-card {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          max-width: 100%;
+          overflow: hidden;
+      }
+  
+      /* Imagen o vídeo */
+  
+      .featured-game-media {
+          position: relative;
+          width: 100%;
+          min-width: 0;
+          height: auto;
+          aspect-ratio: 16 / 9;
+          overflow: hidden;
+      }
+  
+      .featured-game-media img,
+      .featured-game-media video {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+  
+      /* Información de la tarjeta */
+  
+      .featured-game-info {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          min-width: 0;
+          padding: 16px;
+          gap: 12px;
+      }
+  
+      .featured-game-info h2 {
+          font-size: clamp(22px, 6vw, 28px);
+          line-height: 1.25;
+          letter-spacing: 1px;
+          overflow-wrap: anywhere;
+      }
+  
+      .featured-game-info p {
+          font-size: 14px;
+          line-height: 1.6;
+          overflow-wrap: break-word;
+      }
+  
+      /* Etiquetas */
+  
+      .featured-game-tags {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 7px;
+          width: 100%;
+      }
+  
+      .featured-game-tags span {
+          font-size: 10px;
+          letter-spacing: 1px;
+          padding: 7px 10px;
+      }
+  
+      /* Botón de reproducción */
+  
+      .featured-game-play {
+          width: 48px;
+          height: 48px;
+          font-size: 19px;
+      }
 
 }
 
