@@ -4128,118 +4128,84 @@ body{
 
 
 /*======================================================
-            ARZ - MOBILE MAIN LAYOUT
+                GAMES - MOBILE RESPONSIVE
 ======================================================*/
 
 @media (max-width: 650px) {
 
-    /* Estructura principal */
-
-    .portfolio {
-        inset: 12px;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto minmax(0, 1fr) auto;
-        grid-template-areas:
-            "header"
-            "sidebar"
-            "content"
-            "footer";
+    #gamesPage {
+        overflow-x: hidden;
+        padding-right: 4px;
     }
 
-    /* Encabezado */
-
-    .portfolio-header {
-        min-width: 0;
-        padding-bottom: 12px;
+    .games-header {
         gap: 12px;
+        margin-bottom: 24px;
     }
 
-    .portfolio-name {
-        font-size: 19px;
-        letter-spacing: 2px;
+    .games-header h1 {
+        font-size: 32px;
+        letter-spacing: 3px;
     }
 
-    .portfolio-role {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .portfolio-build {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    /* Navegación horizontal: 2 filas de 3 */
-
-    .portfolio-sidebar {
-        min-width: 0;
-        padding: 8px 0 12px;
-        border-right: 0;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .sidebar-navigation {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 4px 8px;
-        overflow: visible;
-    }
-
-    .menu-button {
-        width: 100%;
-        min-width: 0;
-        height: 36px;
-        justify-content: center;
-        gap: 5px;
-        padding: 0 2px;
+    .games-header span {
+        font-size: 11px;
         white-space: nowrap;
     }
 
-    .menu-text {
-        font-size: 11px;
-        letter-spacing: 0.5px;
-    }
-
-    .menu-indicator {
-        width: 2px;
-        height: 14px;
-        flex-shrink: 0;
-    }
-
-    .sidebar-footer {
-        display: none;
-    }
-
-    /* Área de contenido */
-
-    .portfolio-content {
+    .game-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+        padding: 16px;
         min-width: 0;
-        min-height: 0;
-        padding: 18px 0;
-        overflow: hidden;
     }
 
-    .content-container {
-        min-width: 0;
-        min-height: 0;
-    }
-
-    .page {
+    .game-cover {
         width: 100%;
-        overflow-x: hidden;
-        overflow-y: auto;
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
 
-    /* Footer: conservar los cuatro enlaces */
-
-    .portfolio-footer {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 6px;
-        padding: 12px 0 4px;
+    .game-info {
+        min-width: 0;
+        gap: 14px;
     }
 
-    .portfolio-footer a {
+    .game-info h2 {
+        font-size: clamp(22px, 6vw, 30px);
+        letter-spacing: 2px;
+        overflow-wrap: anywhere;
+    }
+
+    .game-info p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .game-tags {
+        gap: 7px;
+    }
+
+    .game-tags span {
+        font-size: 10px;
+        padding: 7px 10px;
+        letter-spacing: 1px;
+    }
+
+    .game-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .game-links {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .game-links button {
         font-size: 11px;
+        padding: 10px 12px;
         letter-spacing: 1px;
     }
 
