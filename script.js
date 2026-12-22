@@ -499,13 +499,13 @@ function openGame(card, button, game){
     gameDetails.classList.add("open");
 
     // Después desplazamos la cámara hasta él
+
     gameDetails.scrollIntoView({
-
         behavior: "smooth",
-
-        block: "start"
-
+        block: "start",
+        inline: "nearest"
     });
+
 
     currentCard = card;
 
