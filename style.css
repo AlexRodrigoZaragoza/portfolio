@@ -4138,6 +4138,161 @@ body{
 
 }
 
+
+/*======================================================
+                HOME - MOBILE RESPONSIVE
+======================================================*/
+
+@media (max-width: 650px) {
+
+    /* Página principal */
+
+    #homePage {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+
+        min-width: 0;
+        min-height: 0;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        padding-right: 4px;
+        padding-bottom: 30px;
+
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Presentación */
+
+    .home-intro {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .home-intro h2 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.2;
+        letter-spacing: 1px;
+        margin-bottom: 14px;
+        overflow-wrap: break-word;
+    }
+
+    .home-intro p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* Distribución principal */
+
+    .home-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .home-top > * {
+        min-width: 0;
+    }
+
+    /* Bloques de información */
+
+    .home-summary {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .summary-card {
+        min-width: 0;
+        height: auto;
+        padding-left: 16px;
+    }
+
+    .summary-card li {
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .summary-title,
+    .section-title {
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.5;
+    }
+
+    /* Featured Games */
+
+    .featured-games {
+        width: 100%;
+        min-width: 0;
+        gap: 16px;
+    }
+
+    .featured-games-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .featured-game-card {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .featured-game-media {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+    }
+
+    .featured-game-info {
+        min-width: 0;
+        padding: 16px;
+        gap: 10px;
+    }
+
+    .featured-game-info h2 {
+        font-size: clamp(20px, 6vw, 25px);
+        line-height: 1.25;
+        letter-spacing: 1px;
+        overflow-wrap: anywhere;
+    }
+
+    .featured-game-info p {
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: break-word;
+    }
+
+    .featured-game-tags {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .featured-game-tags span {
+        font-size: 10px;
+        letter-spacing: 0.5px;
+        padding: 7px 9px;
+    }
+
+    .featured-game-play {
+        width: 48px;
+        height: 48px;
+        font-size: 19px;
+    }
+
+}
+
 /*======================================================
                 GAMES - MOBILE RESPONSIVE
 ======================================================*/
