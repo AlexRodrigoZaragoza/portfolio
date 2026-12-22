@@ -1023,11 +1023,13 @@ featuredGameCards.forEach(card => {
 
     });
 
-    /* ==========================
+});
+
+/* ==========================
    ANALYTICS CONSENT
 ========================== */
 
-(function () {
+function initializeAnalyticsConsent() {
     const STORAGE_KEY = "arz_analytics_consent";
 
     const banner = document.getElementById("cookieBanner");
@@ -1035,18 +1037,20 @@ featuredGameCards.forEach(card => {
     const reject = document.getElementById("rejectAnalytics");
     const settings = document.getElementById("privacySettings");
 
-    if (!banner || !accept || !reject || !settings) return;
+    if (!banner || !accept || !reject || !settings) {
+        console.error("ARZ Analytics: consent elements not found.");
+        return;
+    }
 
     function saveConsent(value) {
         localStorage.setItem(STORAGE_KEY, value);
+
         banner.hidden = true;
         settings.hidden = false;
 
         if (value === "accepted") {
             window.arzLoadAnalytics();
         } else if (window.arzAnalyticsLoaded) {
-            // Evita nuevas mediciones; para retirar consentimiento
-            // de forma completa, recargamos sin cargar Analytics.
             window.location.reload();
         }
     }
@@ -1073,9 +1077,14 @@ featuredGameCards.forEach(card => {
     } else {
         banner.hidden = false;
     }
-})();
+}
 
-    
-
-});
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeAnalyticsConsent
+    );
+} else {
+    initializeAnalyticsConsent();
+}
 
