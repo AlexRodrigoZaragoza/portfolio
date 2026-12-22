@@ -519,6 +519,7 @@ function openGame(card, button, game){
 
 }
 
+
 function closeGame() {
 
     // Detener cualquier vídeo abierto
@@ -526,17 +527,17 @@ function closeGame() {
 
     // Cerrar el panel
     gameDetails.classList.remove("open");
-    
-    });
 
     currentCard = null;
 
+    // Restaurar el estado de todas las tarjetas
     gameCards.forEach(item => {
-    item.classList.remove("is-open");
-    item.setAttribute("aria-expanded", "false");
-});
+        item.classList.remove("is-open");
+        item.setAttribute("aria-expanded", "false");
+    });
 
 }
+
 
 function switchGame(card, button, game){
 
