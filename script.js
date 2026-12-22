@@ -1107,3 +1107,54 @@ if (document.readyState === "loading") {
     initializeAnalyticsConsent();
 }
 
+
+/* ==========================
+   PORTFOLIO LINK ANALYTICS
+========================== */
+
+document.addEventListener("click", function (event) {
+
+    const link = event.target.closest("a[href]");
+
+    if (!link) return;
+
+    // Solo registrar con consentimiento
+    if (localStorage.getItem("arz_analytics_consent") !== "accepted") return;
+
+    if (typeof window.gtag !== "function") return;
+
+    const url = link.getAttribute("href") || "";
+    const normalizedUrl = url.toLowerCase();
+
+    let linkType = null;
+
+    if (normalizedUrl.includes("github.com")) {
+        linkType = "github";
+    } else if (normalizedUrl.includes("linkedin.com")) {
+        linkType = "linkedin";
+    } else if (normalizedUrl.includes("itch.io")) {
+        linkType = "itchio";
+    } else if (
+        link.hasAttribute("download") ||
+        (normalizedUrl.includes("/cv/") && normalizedUrl.endsWith(".pdf"))
+    ) {
+        linkType = "cv";
+    }
+
+    if (!linkType) return;
+
+    let linkLocation = "other";
+
+    if (link.closest(".portfolio-footer")) {
+        linkLocation = "footer";
+    } else if (link.closest(".contact-links")) {
+        linkLocation = "contact";
+    }
+
+    gtag("event", "portfolio_link_click", {
+        link_type: linkType,
+        link_location: linkLocation
+    });
+
+});
+
