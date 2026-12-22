@@ -1411,6 +1411,23 @@ body{
 
 }
 
+.game-card {
+    cursor: pointer;
+}
+
+.game-card:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+}
+
+.game-card.is-open {
+    border-color: var(--text);
+}
+
+.game-card .game-links button {
+    cursor: pointer;
+}
+
 /*======================================================
                     GAMES PAGE
 ======================================================*/
@@ -4614,3 +4631,6 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 
 }
 
+.game-card .view-game {
+    display: none;
+}
