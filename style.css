@@ -4187,16 +4187,18 @@ body{
 
     /* Distribución principal */
 
+
     .home-top {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 28px;
+        display: block !important;
         width: 100%;
         min-width: 0;
     }
-
+    
     .home-top > * {
+        width: 100%;
+        max-width: 100%;
         min-width: 0;
+        margin-bottom: 24px;
     }
 
     /* Bloques de información */
