@@ -4173,7 +4173,7 @@ body{
     }
 
     .home-intro h2 {
-        font-size: clamp(26px, 7vw, 34px);
+        font-size: 16px !important;
         line-height: 1.2;
         letter-spacing: 1px;
         margin-bottom: 14px;
