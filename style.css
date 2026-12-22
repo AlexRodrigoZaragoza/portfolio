@@ -3990,6 +3990,12 @@ body{
     padding: 7px 10px;
     opacity: 0.65;
 }
+
+/* Ocultar hasta que el portfolio esté visible */
+
+body:has(.portfolio:not(.show)) .privacy-settings {
+    display: none;
+}
 .privacy-settings:hover {
     opacity: 1;
 }
