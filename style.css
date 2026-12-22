@@ -738,44 +738,44 @@ body{
 
 }
 
-/*======================================================
-                        FOOTER
-======================================================*/
+/* ==========================
+   PORTFOLIO FOOTER
+========================== */
 
-.portfolio-footer{
+.portfolio-footer {
+    grid-area: footer;
 
-    grid-area:footer;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
 
-    display:flex;
+    align-items: center;
 
-    justify-content:space-between;
-
-    align-items:center;
-
-    border-top:1px solid var(--border);
-
-    padding-top:18px;
-
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
 }
 
-.portfolio-footer a{
+.portfolio-footer a {
+    display: block;
+    text-align: center;
 
-    font-size:13px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    opacity: .45;
 
-    letter-spacing:2px;
-
-    opacity:.45;
-
-    cursor:pointer;
-
-    transition:var(--transition);
-
+    cursor: pointer;
+    transition: var(--transition);
 }
 
-.portfolio-footer a:hover{
+.portfolio-footer a:hover {
+    opacity: 1;
+}
 
-    opacity:1;
-
+/* MOBILE */
+@media (max-width: 600px) {
+    .portfolio-footer {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: 12px;
+    }
 }
 
 /*======================================================
