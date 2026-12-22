@@ -4048,6 +4048,18 @@ body{
         letter-spacing: 1px;
     }
 
+
+    /* Privacy Settings - posición móvil */
+
+    .privacy-settings {
+        top: auto;
+        right: 12px;
+        bottom: 92px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        padding: 8px 10px;
+    }
+  
     /* Navegación horizontal */
 
     .portfolio-sidebar {
