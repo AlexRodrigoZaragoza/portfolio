@@ -500,11 +500,21 @@ function openGame(card, button, game){
 
     // Después desplazamos la cámara hasta él
 
-    gameDetails.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-        inline: "nearest"
-    });
+
+    const gamesPage = document.getElementById("gamesPage");
+    
+    if (gamesPage) {
+        const detailsPosition =
+            gameDetails.getBoundingClientRect().top -
+            gamesPage.getBoundingClientRect().top +
+            gamesPage.scrollTop;
+    
+        gamesPage.scrollTo({
+            top: detailsPosition,
+            behavior: "smooth"
+        });
+    }
+
 
 
     currentCard = card;
