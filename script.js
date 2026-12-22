@@ -313,14 +313,29 @@ function loadGame(game){
 
         button.textContent=link.name;
 
-        button.onclick=()=>{
-
-            if(link.url!=="#"){
-
+        button.onclick = () => {
+        
+            if (link.url !== "#") {
+        
+                // Registrar el clic si Analytics está permitido
+                if (
+                    localStorage.getItem("arz_analytics_consent") === "accepted" &&
+                    typeof window.gtag === "function"
+                ) {
+        
+                    gtag("event", "game_link_click", {
+                        game_name: game.title,
+                        link_type: link.name.trim().toLowerCase(),
+                        link_url: link.url
+                    });
+        
+                }
+        
+                // Mantener el comportamiento original del botón
                 window.open(link.url, "_blank", "noopener,noreferrer");
-
+        
             }
-
+        
         };
 
         detailsLinks.appendChild(button);
