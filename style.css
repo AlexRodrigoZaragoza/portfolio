@@ -4598,3 +4598,86 @@ body:has(.portfolio:not(.show)) .privacy-settings {
     }
 
 }
+
+
+/* ==========================================
+   GAMES - EXPAND INDICATOR
+========================================== */
+
+.game-card {
+    position: relative;
+}
+
+/* Flecha en escritorio */
+.game-expand-icon {
+    position: absolute;
+
+    right: 24px;
+    top: 50%;
+
+    width: 26px;
+    height: 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: rgba(255,255,255,.55);
+
+    pointer-events: none;
+
+    transform: translateY(-50%) rotate(0deg);
+
+    transition:
+        transform .35s ease,
+        color .25s ease;
+}
+
+/* SVG de la flecha */
+.game-expand-icon svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+/* Iluminación al pasar el ratón */
+.game-card:hover .game-expand-icon {
+    color: #fff;
+}
+
+/* Flecha hacia arriba al abrir */
+.game-card.is-open .game-expand-icon {
+    transform: translateY(-50%) rotate(180deg);
+    color: #fff;
+}
+
+/* ==========================================
+   MOBILE - EXPAND INDICATOR
+========================================== */
+
+@media (max-width: 650px) {
+
+    /* Flecha abajo a la derecha */
+    .game-expand-icon {
+        right: 16px;
+        top: auto;
+        bottom: 18px;
+
+        width: 22px;
+        height: 22px;
+
+        transform: rotate(0deg);
+    }
+
+    /* Flecha hacia arriba al abrir */
+    .game-card.is-open .game-expand-icon {
+        transform: rotate(180deg);
+    }
+
+    /* Evitar que el estado choque con la flecha */
+    .game-footer {
+        padding-right: 36px;
+    }
+
+}
