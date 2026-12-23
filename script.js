@@ -1071,13 +1071,8 @@ document.addEventListener("click", function (event) {
 
     if (!link) return;
 
-    // Solo registrar con consentimiento
-    if (localStorage.getItem("arz_analytics_consent") !== "accepted") return;
-
-    if (typeof window.gtag !== "function") return;
-
     const url = link.getAttribute("href") || "";
-    const normalizedUrl = url.toLowerCase();
+    const normalizedUrl = url.trim().toLowerCase();
 
     let linkType = null;
 
@@ -1091,7 +1086,8 @@ document.addEventListener("click", function (event) {
         linkType = "itchio";
     } else if (
         link.hasAttribute("download") ||
-        (normalizedUrl.includes("/cv/") && normalizedUrl.endsWith(".pdf"))
+        (normalizedUrl.includes("/cv/") &&
+         normalizedUrl.endsWith(".pdf"))
     ) {
         linkType = "cv";
     }
@@ -1102,14 +1098,38 @@ document.addEventListener("click", function (event) {
 
     if (link.closest(".portfolio-footer")) {
         linkLocation = "footer";
-    } else if (link.closest(".contact-links")) {
+    } else if (
+        link.closest(".contact-links") ||
+        link.closest(".contact-card")
+    ) {
         linkLocation = "contact";
     }
 
-    gtag("event", "portfolio_link_click", {
+    const consent =
+        localStorage.getItem("arz_analytics_consent");
+
+    if (consent !== "accepted") {
+        console.log("ARZ Analytics: no consent");
+        return;
+    }
+
+    if (typeof window.gtag !== "function") {
+        console.warn("ARZ Analytics: gtag unavailable");
+        return;
+    }
+
+    console.log("ARZ Analytics: sending event", {
+        event: "portfolio_link_click",
         link_type: linkType,
         link_location: linkLocation
     });
 
+    gtag("event", "portfolio_link_click", {
+        link_type: linkType,
+        link_location: linkLocation,
+        transport_type: "beacon"
+    });
+
 });
+
 
