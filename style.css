@@ -1394,6 +1394,19 @@ body{
     cursor: pointer;
 }
 
+/* Brillo continuo cuando un juego está desplegado */
+
+.game-card.is-open {
+    border-color: rgba(255,255,255,.55);
+    border-bottom: 0;
+}
+
+.game-card.is-open + .game-details.open {
+    border-color: rgba(255,255,255,.55);
+    border-top: 1px dashed rgba(255,255,255,.35);
+}
+
+
 /*======================================================
                     GAMES PAGE
 ======================================================*/
