@@ -4600,6 +4600,7 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 }
 
 
+
 /* ==========================================
    GAMES - EXPAND INDICATOR
 ========================================== */
@@ -4609,7 +4610,7 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 }
 
 /* Flecha en escritorio */
-.game-expand-icon {
+.game-card .game-expand-icon {
     position: absolute;
 
     right: 24px;
@@ -4617,6 +4618,11 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 
     width: 26px;
     height: 26px;
+
+    min-width: 26px;
+    min-height: 26px;
+    max-width: 26px;
+    max-height: 26px;
 
     display: flex;
     align-items: center;
@@ -4634,11 +4640,18 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 }
 
 /* SVG de la flecha */
-.game-expand-icon svg {
+.game-card .game-expand-icon svg {
     display: block;
 
-    width: 100%;
-    height: 100%;
+    width: 26px;
+    height: 26px;
+
+    min-width: 26px;
+    min-height: 26px;
+    max-width: 26px;
+    max-height: 26px;
+
+    flex: 0 0 26px;
 }
 
 /* Iluminación al pasar el ratón */
@@ -4659,15 +4672,35 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 @media (max-width: 650px) {
 
     /* Flecha abajo a la derecha */
-    .game-expand-icon {
+    .game-card .game-expand-icon {
         right: 16px;
-        top: auto;
         bottom: 18px;
+
+        top: auto;
+        left: auto;
 
         width: 22px;
         height: 22px;
 
+        min-width: 22px;
+        min-height: 22px;
+        max-width: 22px;
+        max-height: 22px;
+
         transform: rotate(0deg);
+    }
+
+    /* Tamaño fijo del SVG en móvil */
+    .game-card .game-expand-icon svg {
+        width: 22px !important;
+        height: 22px !important;
+
+        min-width: 22px;
+        min-height: 22px;
+        max-width: 22px;
+        max-height: 22px;
+
+        flex: 0 0 22px;
     }
 
     /* Flecha hacia arriba al abrir */
@@ -4675,9 +4708,10 @@ body:has(.portfolio:not(.show)) .privacy-settings {
         transform: rotate(180deg);
     }
 
-    /* Evitar que el estado choque con la flecha */
-    .game-footer {
+    /* Reservar espacio junto al estado */
+    .game-card .game-footer {
         padding-right: 36px;
     }
 
 }
+
