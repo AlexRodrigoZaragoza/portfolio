@@ -1081,7 +1081,9 @@ document.addEventListener("click", function (event) {
 
     let linkType = null;
 
-    if (normalizedUrl.includes("github.com")) {
+    if (normalizedUrl.startsWith("mailto:")) {
+        linkType = "email";
+    } else if (normalizedUrl.includes("github.com")) {
         linkType = "github";
     } else if (normalizedUrl.includes("linkedin.com")) {
         linkType = "linkedin";
