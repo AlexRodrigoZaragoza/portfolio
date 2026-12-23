@@ -566,16 +566,21 @@ gameCards.forEach(card => {
         `View details for ${card.dataset.game}`
     );
 
+    
     card.addEventListener("click", event => {
-
+    
+        // Ignorar los botones y enlaces internos
         if (event.target.closest(
-            "button, a, input, select, textarea, video, [role='button']"
+            "button, a, input, select, textarea, video"
         )) {
             return;
         }
-
+    
+        // Abrir o cerrar los detalles del juego
         toggleGameCard(card);
+    
     });
+
 
     card.addEventListener("keydown", event => {
 
