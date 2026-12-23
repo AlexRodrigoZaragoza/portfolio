@@ -891,57 +891,6 @@ const games = {
 
 loadGame(games.obstacool);
 
-/*======================================
-        GAME CARD EXTERNAL LINKS
-======================================*/
-
-document.querySelectorAll(".game-card").forEach(card => {
-
-    const gameName = card.dataset.game;
-    const game = games[gameName];
-
-    if (!game) return;
-
-    const linksContainer = card.querySelector(".game-links");
-
-    if (!linksContainer) return;
-
-    // Buscar los botones externos, sin tocar VIEW GAME
-    const externalButtons = linksContainer.querySelectorAll(
-        "button:not(.view-game)"
-    );
-
-    // Asociar cada botón con su enlace correspondiente
-    externalButtons.forEach(button => {
-
-        const linkName = button.textContent.trim().toUpperCase();
-
-        const link = game.links.find(item =>
-            item.name.toUpperCase() === linkName
-        );
-
-        if (link && link.url !== "#") {
-
-            button.addEventListener("click", () => {
-
-                window.open(
-                    link.url,
-                    "_blank",
-                    "noopener,noreferrer"
-                );
-
-            });
-
-        } else {
-
-            // Ocultar botones sin un enlace válido
-            button.style.display = "none";
-
-        }
-
-    });
-
-});
 
 /*======================================================
                 HOME - FEATURED GAMES
