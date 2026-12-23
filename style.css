@@ -4715,3 +4715,28 @@ body:has(.portfolio:not(.show)) .privacy-settings {
 
 }
 
+
+/* ==========================================
+   DISABLE TEXT SELECTION
+========================================== */
+
+body {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Mantener seleccionables los datos de contacto */
+.contact-links,
+.contact-links *,
+.contact-email,
+.contact-email * {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+/* Mantener el comportamiento normal de los campos */
+input,
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
